@@ -1,0 +1,21 @@
+<h1>All Students</h1>
+<table border="1">
+    <tr><th>Name</th><th>Email</th><th>Usn</th><th>Actions</th></tr>
+    {{#each students}}
+    <tr>
+        <td>{{this.name}}</td>
+        <td>{{this.email}}</td>
+        <td>{{this.usn}}</td>
+        <td>
+            <form action="/delete/{{this._id}}" method="POST" style="display:inline;">
+            <button type="submit">Delete</button>
+            </form>
+            <form action="/edit/{{this._id}}" method="GET" style="display:inline;">
+            <button type="submit">Edit</button>
+            </form>
+            </td>
+    </tr>
+    {{/each}}
+</table>
+<br>
+<a href="/">Go Back</a>
